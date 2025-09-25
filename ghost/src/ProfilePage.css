@@ -1,0 +1,160 @@
+.profile-container {
+  min-height: 100vh;
+  background-color: #111;
+  color: #fff;
+  font-family: 'Arial', sans-serif;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Mist effect */
+.mist {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(ellipse at center, rgba(255, 255, 255, 0.1) 0%, transparent 70%),
+    radial-gradient(ellipse at top left, rgba(255, 255, 255, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at bottom right, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+  animation: mist-flow 15s linear infinite;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes mist-flow {
+  0% {
+    transform: translateX(-10%) translateY(-10%) scale(1.1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateX(10%) translateY(10%) scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateX(-10%) translateY(-10%) scale(1.1);
+    opacity: 0.3;
+  }
+}
+
+/* Header with Ghost & Shadows title */
+.profile-header {
+  margin-top: 2rem;
+  text-align: center;
+  z-index: 2;
+}
+
+.ghost-title {
+  font-size: 4rem;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 
+    0 0 10px rgba(255, 255, 255, 0.8),
+    0 0 20px rgba(255, 255, 255, 0.6),
+    0 0 30px rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  position: relative;
+}
+
+/* Reflection effect */
+.ghost-title::after {
+  content: 'Ghost & Shadows';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  color: rgba(255, 255, 255, 0.3);
+  transform: scaleY(-1);
+  opacity: 0.4;
+  filter: blur(2px);
+  z-index: 2;
+}
+
+/* Spin animation */
+.spin {
+  animation: spin 1s ease-in-out;
+}
+
+.spin::after {
+  animation: spin-reflection 1s ease-in-out;
+}
+
+@keyframes spin {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}
+
+@keyframes spin-reflection {
+  0% { transform: scaleY(-1) rotateY(0deg); }
+  100% { transform: scaleY(-1) rotateY(360deg); }
+}
+
+/* Profile content */
+.profile-content {
+  text-align: center;
+  z-index: 2;
+  margin: 2rem 0;
+}
+
+.profile-picture {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  margin-bottom: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.profile-picture:hover {
+  transform: scale(1.1);
+}
+
+.profile-name {
+  font-size: 2rem;
+  margin: 0.5rem 0;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+.profile-bio {
+  max-width: 600px;
+  margin: 1rem auto;
+  font-size: 1.2rem;
+  opacity: 0.9;
+}
+
+.profile-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.social-link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.1rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 5px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.social-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-3px);
+}
+
+/* Footer */
+.profile-footer {
+  margin-top: auto;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.7;
+  z-index: 2;
+}

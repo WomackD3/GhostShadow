@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spinning Ghost & Shadow</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1a1a1a, #2c3e50);
+            font-family: 'Arial', sans-serif;
+        }
+
+        .text-container {
+            text-align: center;
+            perspective: 1000px; /* Adds 3D effect for rotation */
+        }
+
+        .ghost-shadow {
+            position: relative;
+            font-size: 4rem;
+            font-weight: bold;
+            color: #ecf0f1;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            animation: spin 4s linear infinite; /* Spinning animation */
+        }
+
+        /* Pseudo-element for the shadow */
+        .ghost-shadow::after {
+            content: 'Ghost & Shadow';
+            position: absolute;
+            top: 10px; /* Offset for shadow */
+            left: 10px;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.7); /* Blurred shadow */
+            z-index: -1; /* Place behind main text */
+            animation: spin 4s linear infinite; /* Sync shadow spin with text */
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotateY(0deg);
+            }
+            to {
+                transform: rotateY(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="text-container">
+        <h1 class="ghost-shadow">Ghost & Shadow</h1>
+    </div>
+</body>
+</html>
